@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.tsbuildinfo
+.vercel/
+*.log
+.DS_Store
+
+# Generated browser QA screenshots
+docs/qa/*.png

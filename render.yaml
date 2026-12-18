@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: 14k-house-prices-api
+    runtime: docker
+    plan: free
+    rootDir: inference-service
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: https://your-portfolio.vercel.app
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "60"

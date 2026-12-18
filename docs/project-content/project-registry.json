@@ -1,0 +1,512 @@
+{
+  "version": 1,
+  "brand": "14K",
+  "owner": "Akbar Dwi Kurniawan",
+  "verifiedAsOf": "2026-12-18",
+  "notes": [
+    "All four notebooks were audited using existing code and outputs; no training or inference rerun.",
+    "Year 2026 follows the portfolio project context; exact dates are not asserted.",
+    "House Prices descriptions are provisional until repository inspection.",
+    "Keep demo status coming-soon until an externally reachable application is tested. Add integrated or external demoUrl only after verification.",
+    "Do not render absent links as active buttons."
+  ],
+  "projects": [
+    {
+      "slug": "house-prices-mlops",
+      "title": "House Prices Prediction & MLOps Pipeline",
+      "context": "Assignment 47 · End-to-end ML engineering",
+      "year": 2026,
+      "categories": [
+        "Machine Learning",
+        "MLOps",
+        "AI Engineering"
+      ],
+      "summary": "An end-to-end regression system for estimating residential sale prices, built around a reproducible model lifecycle from experimentation to monitored inference.",
+      "technicalHighlights": [
+        "Prepared a house-price regression pipeline with numerical and categorical preprocessing and compared candidate models.",
+        "Tracked experiments and registered model versions in MLflow, with quality gates, promotion and rollback workflows.",
+        "Served predictions through FastAPI and containerized the application with Docker Compose.",
+        "Integrated Prometheus and Grafana for service monitoring and evaluated data drift using simulated scenarios."
+      ],
+      "technologyStack": [
+        "Python",
+        "scikit-learn",
+        "MLflow",
+        "FastAPI",
+        "Docker Compose",
+        "Prometheus",
+        "Grafana"
+      ],
+      "keyResults": [],
+      "limitations": [
+        "Public deployment is not yet verified. Repository contents, API schema, screenshots and metrics require final inspection before publication."
+      ],
+      "visuals": [],
+      "sourceMaterials": [
+        "Prior conversation and reported GitHub repository; not reread in this audit"
+      ],
+      "featured": true,
+      "repositoryUrl": "https://github.com/14kadk/assignment-47-house-prices-mlops",
+      "demoStatus": "coming-soon",
+      "demoType": "integrated",
+      "demoUrl": null,
+      "publicDeploymentVerified": false,
+      "contentVerification": "provisional-from-prior-project-history"
+    },
+    {
+      "slug": "tnjuk-rag",
+      "title": "TNJUK — RAG-Based Public Transportation Assistant",
+      "context": "Assignment 28 · Generative AI notebook prototype",
+      "year": 2026,
+      "categories": [
+        "Generative AI",
+        "AI Engineering",
+        "NLP"
+      ],
+      "summary": "An Indonesian-language, knowledge-grounded chatbot prototype for navigating public transportation information in Jakarta, combining semantic retrieval, keyword matching and LLM-based answer generation.",
+      "technicalHighlights": [
+        "Built a seven-document knowledge base covering five transport modes, fares, tickets and passenger guidance; indexed 79 text chunks.",
+        "Combined MiniLM embeddings with ChromaDB and BM25 using equally weighted reciprocal rank fusion; passed the top three retrieved chunks to the generator.",
+        "Configured Gemini and Groq providers and tested successful generation with Groq when the primary provider was unavailable.",
+        "Extended the knowledge base incrementally from 79 to 81 chunks and rebuilt the sparse retriever.",
+        "Evaluated retrieval and generation across eight scenarios, including missing information and out-of-domain questions."
+      ],
+      "technologyStack": [
+        "Python",
+        "LangChain",
+        "ChromaDB",
+        "Sentence Transformers",
+        "BM25",
+        "Gemini",
+        "Groq",
+        "Google Colab"
+      ],
+      "keyResults": [
+        {
+          "label": "Initial knowledge documents",
+          "value": 7
+        },
+        {
+          "label": "Initial indexed chunks",
+          "value": 79
+        },
+        {
+          "label": "Chunks after update",
+          "value": 81
+        },
+        {
+          "label": "Evaluation scenarios",
+          "value": 8
+        }
+      ],
+      "limitations": [
+        "Some answers contain unsupported details or irrelevant operator context. No validated route planner, real-time data, conversation memory or public deployment. No quantitative accuracy claim."
+      ],
+      "visuals": [
+        {
+          "path": "assets/tnjuk/rag-architecture.png",
+          "caption": "Architecture reconstructed from notebook implementation.",
+          "origin": "reconstructed diagram",
+          "source": "tnjuk-rag.ipynb cells 40–79, 96–109",
+          "publicationReviewRequired": false
+        }
+      ],
+      "sourceMaterials": [
+        "tnjuk-rag.ipynb (Assignment 28; code and stored outputs)"
+      ],
+      "featured": false,
+      "repositoryUrl": null,
+      "demoStatus": "coming-soon",
+      "demoType": null,
+      "demoUrl": null,
+      "publicDeploymentVerified": false,
+      "contentVerification": "notebook-verified"
+    },
+    {
+      "slug": "imdb-sentiment",
+      "title": "Efficient Sentiment Classification for Edge AI",
+      "context": "Assignment 24 · NLP and model optimization",
+      "year": 2026,
+      "categories": [
+        "Deep Learning",
+        "Machine Learning",
+        "AI Engineering",
+        "NLP"
+      ],
+      "summary": "A resource-conscious sentiment classifier that fine-tunes DistilBERT with LoRA and benchmarks ONNX export and INT8 quantization to explore the trade-off between classification quality and inference efficiency.",
+      "technicalHighlights": [
+        "Removed duplicate and cross-split reviews, then sampled stratified training, validation and test sets of 5,000, 1,000 and 1,000 reviews.",
+        "Fine-tuned DistilBERT with LoRA, optimizing only 1.09% of model parameters in the selected configuration.",
+        "Compared LoRA rank and learning-rate settings, improving validation macro F1 from 0.831 to 0.848.",
+        "Merged the selected adapter, exported ONNX FP32 and applied dynamic INT8 quantization; reduced ONNX model size from 255.55 to 64.27 MiB (74.85%).",
+        "Measured 84.2% INT8 test accuracy versus 85.8% FP32 on 1,000 reviews; observed mean CPU inference latency of 92.636 ms for INT8 versus 168.803 ms for PyTorch FP32 in a 200-sample benchmark repeated three times."
+      ],
+      "technologyStack": [
+        "Python",
+        "PyTorch",
+        "Hugging Face Transformers",
+        "PEFT",
+        "LoRA",
+        "ONNX Runtime",
+        "scikit-learn",
+        "Google Colab"
+      ],
+      "keyResults": [
+        {
+          "label": "Best validation macro F1",
+          "value": 0.848
+        },
+        {
+          "label": "FP32 test accuracy",
+          "value": 0.858
+        },
+        {
+          "label": "INT8 test accuracy",
+          "value": 0.842
+        },
+        {
+          "label": "INT8 test macro F1",
+          "value": 0.8419
+        },
+        {
+          "label": "ONNX size reduction (%)",
+          "value": 74.85
+        },
+        {
+          "label": "PyTorch FP32 mean CPU latency (ms)",
+          "value": 168.803
+        },
+        {
+          "label": "ONNX FP32 mean CPU latency (ms)",
+          "value": 132.746
+        },
+        {
+          "label": "ONNX INT8 mean CPU latency (ms)",
+          "value": 92.636
+        }
+      ],
+      "limitations": [
+        "CPU benchmark in Colab, not on a physical edge device; PyTorch used one thread and ONNX thread settings were not explicitly matched. The 128-token limit truncates most reviews. No public deployment."
+      ],
+      "visuals": [
+        {
+          "path": "assets/imdb/baseline-validation-confusion-matrix.png",
+          "caption": "Confusion matrix of the baseline on 1,000 validation reviews; not the tuned or INT8 model.",
+          "origin": "reconstructed from numeric output",
+          "source": "imdb-sentiment.ipynb cell 88",
+          "publicationReviewRequired": false
+        },
+        {
+          "path": "assets/imdb/baseline-training-validation-loss.png",
+          "caption": "Baseline training and validation loss across three epochs.",
+          "origin": "original notebook output",
+          "source": "imdb-sentiment.ipynb cell 95",
+          "publicationReviewRequired": false
+        },
+        {
+          "path": "assets/imdb/review-length-distribution.png",
+          "caption": "Training review word-count distribution.",
+          "origin": "original notebook output",
+          "source": "imdb-sentiment.ipynb cell 20",
+          "publicationReviewRequired": false
+        },
+        {
+          "path": "assets/imdb/class-distribution.png",
+          "caption": "Original training split class distribution.",
+          "origin": "original notebook output",
+          "source": "imdb-sentiment.ipynb cell 15",
+          "publicationReviewRequired": false
+        }
+      ],
+      "sourceMaterials": [
+        "imdb-sentiment.ipynb (Assignment 24; code and stored outputs)"
+      ],
+      "featured": false,
+      "repositoryUrl": null,
+      "demoStatus": "coming-soon",
+      "demoType": null,
+      "demoUrl": null,
+      "publicDeploymentVerified": false,
+      "contentVerification": "notebook-verified"
+    },
+    {
+      "slug": "ppe-detection",
+      "title": "AI-Based Construction Safety Monitoring with YOLOv8",
+      "context": "Assignment 23 · Computer vision experiment",
+      "year": 2026,
+      "categories": [
+        "Deep Learning",
+        "Computer Vision",
+        "AI Engineering"
+      ],
+      "summary": "A custom object detection experiment for identifying workers, protective equipment and PPE violations in construction imagery, with attention to annotation quality and deployment-format trade-offs.",
+      "technicalHighlights": [
+        "Audited the Construction-PPE dataset of 1,416 images across 11 classes, validated bounding boxes and removed 10 verified duplicate orphan label files.",
+        "Trained a YOLOv8n baseline and compared three tuning configurations varying model size, input resolution and learning rate.",
+        "Selected YOLOv8s after validation mAP50 increased from 0.5719 to 0.5930.",
+        "Evaluated on 141 held-out test images, achieving precision 79.53%, recall 50.87%, mAP50 55.02% and mAP50–95 27.56%.",
+        "Exported the best model to ONNX and compared CPU inference and prediction consistency against PyTorch; the single-image CPU benchmark showed only a small latency difference."
+      ],
+      "technologyStack": [
+        "Python",
+        "Ultralytics YOLOv8",
+        "PyTorch",
+        "OpenCV",
+        "ONNX Runtime",
+        "Google Colab"
+      ],
+      "keyResults": [
+        {
+          "label": "Images",
+          "value": 1416
+        },
+        {
+          "label": "Object classes",
+          "value": 11
+        },
+        {
+          "label": "Best validation mAP50",
+          "value": 0.593
+        },
+        {
+          "label": "Test precision",
+          "value": 0.7953
+        },
+        {
+          "label": "Test recall",
+          "value": 0.5087
+        },
+        {
+          "label": "Test mAP50",
+          "value": 0.5502
+        },
+        {
+          "label": "Test mAP50–95",
+          "value": 0.2756
+        }
+      ],
+      "limitations": [
+        "Violation classes are harder to detect; no_boots test recall was zero. Not suitable as a standalone safety enforcement tool. The CPU latency comparison used one image repeated 30 times. Verify dataset-image redistribution permissions before public use. No public deployment."
+      ],
+      "visuals": [
+        {
+          "path": "assets/ppe/yolov8s-validation-pr-curve.png",
+          "caption": "Precision-recall curves for the selected YOLOv8s validation run.",
+          "origin": "original notebook output",
+          "source": "ppe-detection.ipynb cell 73, output 15",
+          "publicationReviewRequired": false
+        },
+        {
+          "path": "assets/ppe/baseline-prediction-01.png",
+          "caption": "Original baseline model prediction example; not the selected YOLOv8s model.",
+          "origin": "original notebook output",
+          "source": "ppe-detection.ipynb cell 62, output 1",
+          "publicationReviewRequired": true
+        },
+        {
+          "path": "assets/ppe/baseline-prediction-02.png",
+          "caption": "Original baseline model prediction example; not the selected YOLOv8s model.",
+          "origin": "original notebook output",
+          "source": "ppe-detection.ipynb cell 62, output 4",
+          "publicationReviewRequired": true
+        },
+        {
+          "path": "assets/ppe/yolov8s-validation-confusion-matrix.png",
+          "caption": "Selected YOLOv8s validation object-detection confusion matrix.",
+          "origin": "original notebook output",
+          "source": "ppe-detection.ipynb cell 73, output 11",
+          "publicationReviewRequired": false
+        },
+        {
+          "path": "assets/ppe/yolov8s-training-results.png",
+          "caption": "Training history of the selected YOLOv8s experiment.",
+          "origin": "original notebook output",
+          "source": "ppe-detection.ipynb cell 73, output 1",
+          "publicationReviewRequired": false
+        },
+        {
+          "path": "assets/ppe/class-distribution.png",
+          "caption": "Construction-PPE class distribution from notebook.",
+          "origin": "original notebook output",
+          "source": "ppe-detection.ipynb cell 19",
+          "publicationReviewRequired": false
+        }
+      ],
+      "sourceMaterials": [
+        "ppe-detection.ipynb (Assignment 23; code and stored outputs)"
+      ],
+      "featured": false,
+      "repositoryUrl": null,
+      "demoStatus": "coming-soon",
+      "demoType": null,
+      "demoUrl": null,
+      "publicDeploymentVerified": false,
+      "contentVerification": "notebook-verified"
+    },
+    {
+      "slug": "model-monitoring",
+      "title": "Bike Sharing — Model Monitoring & Drift Detection",
+      "context": "Assignment 34 · MLOps monitoring experiment",
+      "year": 2026,
+      "categories": [
+        "Data Science",
+        "Machine Learning",
+        "MLOps"
+      ],
+      "summary": "A chronological monitoring simulation that investigates data drift, performance degradation and potential concept drift in a bike-sharing demand regression model.",
+      "technicalHighlights": [
+        "Compared linear regression, random forest and histogram gradient boosting with January–October 2011 training and November–December 2011 validation.",
+        "Selected HistGradientBoostingRegressor with validation MAE 32.31 and RMSE 49.65.",
+        "Generated monthly Evidently data-drift reports for 2012 and compared annual and season-matched reference periods.",
+        "Built a consolidated monitoring dashboard combining feature drift, MAE, RMSE and threshold alerts; detected dataset drift in 9 of 12 months and performance alerts in all 12.",
+        "Investigated feature–target relationship changes with year-interaction regression and HAC-robust joint testing, finding evidence consistent with potential concept drift."
+      ],
+      "technologyStack": [
+        "Python",
+        "Pandas",
+        "scikit-learn",
+        "Evidently AI",
+        "Statsmodels",
+        "Matplotlib",
+        "Google Colab"
+      ],
+      "keyResults": [
+        {
+          "label": "Validation MAE (2011)",
+          "value": 32.31
+        },
+        {
+          "label": "Simulated production MAE (2012)",
+          "value": 92.37
+        },
+        {
+          "label": "Validation RMSE (2011)",
+          "value": 49.65
+        },
+        {
+          "label": "Simulated production RMSE (2012)",
+          "value": 128.38
+        },
+        {
+          "label": "Months with data drift",
+          "value": 9,
+          "denominator": 12
+        },
+        {
+          "label": "Months with performance alert",
+          "value": 12,
+          "denominator": 12
+        },
+        {
+          "label": "HAC joint interaction F statistic",
+          "value": 22.582
+        },
+        {
+          "label": "HAC joint interaction p-value",
+          "value": 1.912162e-128
+        }
+      ],
+      "limitations": [
+        "Historical 2012 data simulated production; not a live monitored system. Annual-reference drift may reflect seasonality. Concept drift is supported by interaction evidence, not proven causally. No public deployment."
+      ],
+      "visuals": [
+        {
+          "path": "assets/monitoring/consolidated-monitoring-dashboard.png",
+          "caption": "Consolidated monitoring dashboard from historical 2012 evaluation.",
+          "origin": "original notebook output",
+          "source": "model-monitoring.ipynb cell 122",
+          "publicationReviewRequired": false
+        },
+        {
+          "path": "assets/monitoring/feature-correlation.png",
+          "caption": "Pearson correlation heatmap from numeric feature codes; categorical correlations should not be overinterpreted.",
+          "origin": "original notebook output",
+          "source": "model-monitoring.ipynb cell 44",
+          "publicationReviewRequired": false
+        },
+        {
+          "path": "assets/monitoring/monthly-performance.png",
+          "caption": "Monthly MAE and RMSE with validation baseline.",
+          "origin": "original notebook output",
+          "source": "model-monitoring.ipynb cell 114",
+          "publicationReviewRequired": false
+        },
+        {
+          "path": "assets/monitoring/monthly-data-drift.png",
+          "caption": "Monthly drift share with threshold.",
+          "origin": "original notebook output",
+          "source": "model-monitoring.ipynb cell 116",
+          "publicationReviewRequired": false
+        }
+      ],
+      "sourceMaterials": [
+        "model-monitoring.ipynb (Assignment 34; code and stored outputs)"
+      ],
+      "featured": false,
+      "repositoryUrl": null,
+      "demoStatus": "coming-soon",
+      "demoType": null,
+      "demoUrl": null,
+      "publicDeploymentVerified": false,
+      "contentVerification": "notebook-verified"
+    }
+  ],
+  "rubricEvidence": [
+    {
+      "requirement": "Feature distribution",
+      "project": "imdb-sentiment",
+      "asset": "assets/imdb/review-length-distribution.png"
+    },
+    {
+      "requirement": "Feature correlation",
+      "project": "model-monitoring",
+      "asset": "assets/monitoring/feature-correlation.png"
+    },
+    {
+      "requirement": "Confusion matrix",
+      "project": "imdb-sentiment",
+      "asset": "assets/imdb/baseline-validation-confusion-matrix.png",
+      "data": {
+        "labels": [
+          "Negative",
+          "Positive"
+        ],
+        "counts": [
+          [
+            409,
+            90
+          ],
+          [
+            79,
+            422
+          ]
+        ],
+        "split": "validation",
+        "model": "baseline DistilBERT + LoRA"
+      }
+    },
+    {
+      "requirement": "Training/validation learning history",
+      "project": "imdb-sentiment",
+      "asset": "assets/imdb/baseline-training-validation-loss.png",
+      "data": [
+        {
+          "epoch": 1,
+          "trainLoss": 0.4504,
+          "validationLoss": 0.3818
+        },
+        {
+          "epoch": 2,
+          "trainLoss": 0.3479,
+          "validationLoss": 0.3654
+        },
+        {
+          "epoch": 3,
+          "trainLoss": 0.3213,
+          "validationLoss": 0.3642
+        }
+      ],
+      "note": "This is epoch-based loss history, not a classical training-set-size learning curve. Confirm rubric interpretation; add a sample-size curve if required."
+    }
+  ]
+}

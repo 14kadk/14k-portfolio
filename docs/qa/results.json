@@ -1,0 +1,369 @@
+{
+  "checks": [
+    {
+      "check": "Homepage HTTP 200",
+      "passed": true
+    },
+    {
+      "check": "Centered signature shows automatically",
+      "passed": true
+    },
+    {
+      "check": "Signature completes automatically",
+      "passed": true
+    },
+    {
+      "check": "Desktop mobile menu hidden",
+      "passed": true
+    },
+    {
+      "check": "Circular portrait",
+      "passed": true
+    },
+    {
+      "check": "Portrait becomes color on hover",
+      "passed": true
+    },
+    {
+      "check": "Signature replay",
+      "passed": true
+    },
+    {
+      "check": "Escape dismisses signature",
+      "passed": true
+    },
+    {
+      "check": "Dark theme toggles",
+      "passed": true
+    },
+    {
+      "check": "Theme persists on reload",
+      "passed": true
+    },
+    {
+      "check": "Signature only plays once per session",
+      "passed": true
+    },
+    {
+      "check": "Five project cards",
+      "passed": true
+    },
+    {
+      "check": "Four coming soon",
+      "passed": true
+    },
+    {
+      "check": "Internship preserved and participant removed",
+      "passed": true
+    },
+    {
+      "check": "LinkedIn link visible",
+      "passed": true
+    },
+    {
+      "check": "CV PDF served",
+      "passed": true
+    },
+    {
+      "check": "desktop home no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "Playground model reachable",
+      "passed": true
+    },
+    {
+      "check": "Real WebGL canvas",
+      "passed": true
+    },
+    {
+      "check": "3D orbit and reset controls respond",
+      "passed": true
+    },
+    {
+      "check": "Actual API prediction $205,456",
+      "passed": true
+    },
+    {
+      "check": "Editing clears stale estimate",
+      "passed": true
+    },
+    {
+      "check": "Changed property predicts $256,139",
+      "passed": true
+    },
+    {
+      "check": "No garage and single story valid",
+      "passed": true
+    },
+    {
+      "check": "Technical section and charts",
+      "passed": true
+    },
+    {
+      "check": "/projects loads",
+      "passed": true
+    },
+    {
+      "check": "/projects desktop no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "/projects/house-prices-mlops loads",
+      "passed": true
+    },
+    {
+      "check": "/projects/house-prices-mlops desktop no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "/projects/tnjuk-rag loads",
+      "passed": true
+    },
+    {
+      "check": "/projects/tnjuk-rag desktop no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "/projects/imdb-sentiment loads",
+      "passed": true
+    },
+    {
+      "check": "/projects/imdb-sentiment desktop no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "/projects/ppe-detection loads",
+      "passed": true
+    },
+    {
+      "check": "/projects/ppe-detection desktop no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "/projects/model-monitoring loads",
+      "passed": true
+    },
+    {
+      "check": "/projects/model-monitoring desktop no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "/about loads",
+      "passed": true
+    },
+    {
+      "check": "/about desktop no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "/contact loads",
+      "passed": true
+    },
+    {
+      "check": "/contact desktop no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "/lab loads",
+      "passed": true
+    },
+    {
+      "check": "/lab desktop no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "Legacy /lab redirects",
+      "passed": true
+    },
+    {
+      "check": "390px light / no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "390px light reduced motion skips intro",
+      "passed": true
+    },
+    {
+      "check": "Mobile navigation opens (light)",
+      "passed": true
+    },
+    {
+      "check": "390px light /playground no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "390px light /projects no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "390px light /projects/house-prices-mlops no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "390px light /projects/tnjuk-rag no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "390px light /projects/imdb-sentiment no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "390px light /projects/ppe-detection no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "390px light /projects/model-monitoring no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "390px light /about no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "390px light /contact no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "390px dark / no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "390px dark reduced motion skips intro",
+      "passed": true
+    },
+    {
+      "check": "Mobile navigation opens (dark)",
+      "passed": true
+    },
+    {
+      "check": "390px dark /playground no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "390px dark /projects no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "390px dark /projects/house-prices-mlops no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "390px dark /projects/tnjuk-rag no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "390px dark /projects/imdb-sentiment no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "390px dark /projects/ppe-detection no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "390px dark /projects/model-monitoring no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "390px dark /about no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "390px dark /contact no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "768px light / no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "768px light reduced motion skips intro",
+      "passed": true
+    },
+    {
+      "check": "768px light /playground no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "768px light /projects no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "768px light /projects/house-prices-mlops no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "768px light /projects/tnjuk-rag no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "768px light /projects/imdb-sentiment no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "768px light /projects/ppe-detection no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "768px light /projects/model-monitoring no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "768px light /about no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "768px light /contact no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "768px dark / no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "768px dark reduced motion skips intro",
+      "passed": true
+    },
+    {
+      "check": "768px dark /playground no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "768px dark /projects no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "768px dark /projects/house-prices-mlops no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "768px dark /projects/tnjuk-rag no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "768px dark /projects/imdb-sentiment no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "768px dark /projects/ppe-detection no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "768px dark /projects/model-monitoring no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "768px dark /about no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "768px dark /contact no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "No uncaught browser JavaScript errors",
+      "passed": true
+    }
+  ],
+  "page_errors": []
+}
