@@ -2,7 +2,7 @@
 
 ## User experience and routes
 
-`/` is the primary recruitment narrative. Its anchor links move through profile, work and contact; `/projects` offers category filtering, `/projects/[slug]` shows case studies, `/about` and `/contact` are deeper pages. `/playground` contains model inference. The old `/lab` route redirects.
+`/` is the primary recruitment narrative. Its anchor links move through profile, work and contact; `/projects` offers category filtering, `/projects/[slug]` shows case studies, `/about` and `/contact` are deeper pages. `/playground` is the overview for interactive-ready projects, populated from the project registry. `/playground/house-prices` hosts the existing trained-model regression demo; `/playground/tnjuk` hosts the Jakarta transit RAG assistant; each has its own Under the Hood view. The old `/lab` route redirects to House Prices.
 
 The visual system uses warm ivory, charcoal, restrained maroon and golden accents; styles share CSS theme variables and the selected theme is stored locally. The intro auto-plays once per browser session, can be replayed or skipped, and respects reduced motion. The signature is a staged glyph transition followed by rotation of the traced original logo, not an exact mathematical interpolation of font outlines.
 

@@ -43,6 +43,8 @@ export interface ProjectEntry {
   repositoryUrl: string | null;
   demoStatus: DemoStatus;
   demoPath: string | null;
+  demoTitle?: string;
+  demoDescription?: string;
   sourceProvenance: string;
 }
 
@@ -167,7 +169,9 @@ export const PROJECTS: ProjectEntry[] = [
     ],
     repositoryUrl: "https://github.com/14kadk/assignment-47-house-prices-mlops",
     demoStatus: "interactive-ready",
-    demoPath: "/playground",
+    demoPath: "/playground/house-prices",
+    demoTitle: "House Prices MLOps",
+    demoDescription: "Customize property characteristics in an interactive 3D preview and estimate a house price with a trained machine learning model.",
     sourceProvenance:
       "Verified against repository source, reports/mlflow_model_comparison.csv, hgb_tuning_comparison.csv, drift_summary.json, and packaged model.skops.",
   },
@@ -219,6 +223,8 @@ export const PROJECTS: ProjectEntry[] = [
     repositoryUrl: null,
     demoStatus: "interactive-ready",
     demoPath: "/playground/tnjuk",
+    demoTitle: "TNJUK — Transit Assistant",
+    demoDescription: "Ask about Jakarta’s public transportation, explore five transit modes, and inspect the evidence behind the AI assistant’s responses.",
     sourceProvenance: "Verified frozen retrieval summary and 22-scenario generation review from TNJUK V2 artifacts.",
   },
   {

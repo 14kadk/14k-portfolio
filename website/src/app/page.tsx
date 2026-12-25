@@ -167,9 +167,8 @@ export default function Home() {
               Explore a trained regression model or ask a knowledge-grounded AI assistant about Jakarta public transportation. Inspect the engineering and evaluation behind each response.
             </p>
             <Link href="/playground" className="primary-button">
-              Estimate a house price <ArrowUpRight size={17} />
+              Explore the Playground <ArrowUpRight size={17} />
             </Link>
-            <Link href="/playground/tnjuk" className="secondary-button ml-0 sm:ml-2 mt-2 sm:mt-0">Ask TNJUK <ArrowUpRight size={17} /></Link>
           </div>
         </div>
       </section>

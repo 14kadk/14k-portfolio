@@ -10,3 +10,10 @@
 - House Prices prediction: not re-run in this environment; service and model artifact byte-for-byte unchanged vs supplied repository. Existing House page HTTP 200.
 
 See TNJUK_DEPLOYMENT.md for acceptance tests before publishing.
+
+## Playground overview and separate technical view update
+
+- Next.js production build, TypeScript, ESLint: PASS.
+- Four TNJUK unit test groups: PASS.
+- 28 HTTP smoke checks on the local production build: PASS. Includes overview, both demo routes, direct case-study links, Back to Playground links, legacy redirect, untouched House Prices form, default TNJUK demo view, and TNJUK API safeguards.
+- The earlier browser QA script has been updated to check the overview, tab switching, preservation of the draft and chat response, and mobile widths. Browser visual checks were not rerun here because the local Chromium binary is unavailable. Actual provider generation, browser E5 and House Prices inference were not rerun; API code and backend/model files are unchanged.

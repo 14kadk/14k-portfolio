@@ -2,29 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import type { ProjectEntry } from "@/data/projects";
-
-const COVERS: Record<string, { src: string; alt: string }> = {
-  "house-prices-mlops": {
-    src: "/projects/covers/house-prices.webp",
-    alt: "Illustrative suburban home for the House Prices prediction project",
-  },
-  "tnjuk-rag": {
-    src: "/projects/covers/tnjuk.webp",
-    alt: "Illustrative Jakarta public transport rail station and train",
-  },
-  "imdb-sentiment": {
-    src: "/projects/covers/imdb.webp",
-    alt: "Illustrative cinema with burgundy seats and a movie screen",
-  },
-  "ppe-detection": {
-    src: "/projects/covers/ppe.webp",
-    alt: "Illustrative construction worker wearing protective equipment",
-  },
-  "model-monitoring": {
-    src: "/projects/covers/monitoring.webp",
-    alt: "Illustrative urban bike-sharing station",
-  },
-};
+import { PROJECT_COVERS } from "@/data/project-covers";
 
 export function ProjectCard({
   project,
@@ -33,7 +11,7 @@ export function ProjectCard({
   project: ProjectEntry;
   featuredLayout?: boolean;
 }) {
-  const cover = COVERS[project.slug];
+  const cover = PROJECT_COVERS[project.slug];
   const imagePath = cover?.src ?? project.visuals[0]?.path;
   return (
     <article

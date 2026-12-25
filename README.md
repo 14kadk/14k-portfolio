@@ -42,7 +42,7 @@ Set `INFERENCE_API_URL` in `website/.env.local` if the backend port differs. For
 
 ## TNJUK V2
 
-The second interactive Playground is available at `/playground/tnjuk`. Its server-side generation runs in Next.js and uses the existing Vercel website project. See [TNJUK deployment and acceptance checks](docs/TNJUK_DEPLOYMENT.md) for keys, free-tier caveats, actual metrics and deployment steps. The existing House Prices service is unchanged.
+The Interactive Playground overview lives at `/playground` and lists real demos from the project registry. House Prices is available at `/playground/house-prices` (the legacy `/lab` redirects there), and TNJUK at `/playground/tnjuk`. Both demos have separate interactive and Under the Hood views. Its server-side generation runs in Next.js and uses the existing Vercel website project. See [TNJUK deployment and acceptance checks](docs/TNJUK_DEPLOYMENT.md) for keys, free-tier caveats, actual metrics and deployment steps. The existing House Prices service is unchanged.
 
 ## What is inside?
 
@@ -78,7 +78,7 @@ No external deployment was performed during this revision. The public demo requi
 ## Update your portfolio
 
 - Edit `website/src/data/profile.ts` for profile, experience, social links and skills.
-- Edit `website/src/data/projects.ts` to add/edit a case study, real evidence, metrics and links. Set its `demoStatus` to `interactive-ready` and `demoPath` to a real route only after implementing/testing the demo.
+- Edit `website/src/data/projects.ts` to add/edit a case study, real evidence, metrics and links. Set its `demoStatus` to `interactive-ready` and `demoPath` to a real route only after implementing/testing the demo; the Playground overview picks up the entry automatically. Add optional `demoTitle` and `demoDescription` for the overview and a cover in `website/src/data/project-covers.ts`.
 - Put approved images in `website/public/projects/`; use paths beginning `/projects/`.
 - Replace `website/public/documents/cv.pdf` with your latest approved CV.
 - Design tokens are in `website/src/app/globals.css`; the original logo geometry is in `website/src/components/brand-mark.tsx`.

@@ -38,13 +38,16 @@ with sync_playwright() as p:
     page.reload(wait_until="networkidle");passed("Theme persists on reload",page.locator("html").evaluate("e=>e.classList.contains('dark')"))
     passed("Signature only plays once per session",not intro.is_visible())
     passed("Five project cards",page.locator(".work-card").count()==5)
-    passed("Four coming soon",page.get_by_text("Live demo · Coming soon",exact=True).count()==4)
+    passed("Three coming soon",page.get_by_text("Live demo · Coming soon",exact=True).count()==3)
     passed("Internship preserved and participant removed",("My Digital Academy" in page.locator("body").inner_text()) and ("Top 50" not in page.locator("body").inner_text()) and ("National Camp" not in page.locator("body").inner_text()))
     passed("LinkedIn link visible",page.locator(".hero-socials a[href*='linkedin']").is_visible())
     cv=ctx.request.get(base+"/documents/cv.pdf");passed("CV PDF served",cv.status==200 and cv.body().startswith(b"%PDF"))
     page.get_by_role("button",name="Switch to light mode").click()
     check_width(page,"desktop home")
     page.goto(base+"/playground",wait_until="networkidle")
+    passed("Playground overview shows two live demos",page.locator(".playground-demo-card").count()==2)
+    page.get_by_role("link",name="Explore House Prices MLOps",exact=True).click()
+    page.wait_for_url("**/playground/house-prices")
     page.wait_for_timeout(1500)
     passed("Playground model reachable",page.get_by_text("Model ready",exact=True).is_visible())
     passed("Real WebGL canvas",page.locator(".house-canvas canvas").count()==1)
@@ -72,14 +75,14 @@ with sync_playwright() as p:
         r=page.goto(base+route,wait_until="domcontentloaded")
         passed(route+" loads",r.status==200)
         check_width(page,route+" desktop")
-    passed("Legacy /lab redirects",page.url.endswith("/playground"))
+    passed("Legacy /lab redirects",page.url.endswith("/playground/house-prices"))
     browser.close()
     for width in [390,768]:
       for mode in ["light","dark"]:
         browser=p.chromium.launch(headless=True, executable_path=os.getenv("CHROMIUM_PATH") or None, args=["--enable-unsafe-swiftshader","--use-angle=swiftshader"])
         c=browser.new_context(viewport={"width":width,"height":844},color_scheme=mode,reduced_motion="reduce")
         pg=c.new_page();pg.on("pageerror",lambda e: errors.append(str(e)))
-        for route in ["/","/playground","/projects","/projects/house-prices-mlops","/projects/tnjuk-rag","/projects/imdb-sentiment","/projects/ppe-detection","/projects/model-monitoring","/about","/contact"]:
+        for route in ["/","/playground","/playground/house-prices","/playground/tnjuk","/projects","/projects/house-prices-mlops","/projects/tnjuk-rag","/projects/imdb-sentiment","/projects/ppe-detection","/projects/model-monitoring","/about","/contact"]:
             pg.goto(base+route,wait_until="domcontentloaded")
             pg.wait_for_timeout(120);check_width(pg,f"{width}px {mode} {route}")
             if route=="/":
@@ -87,8 +90,8 @@ with sync_playwright() as p:
                 pg.screenshot(path=str(out/f"home-{width}-{mode}.png"))
                 if width==390:
                     pg.get_by_role("button",name="Open menu").click();passed(f"Mobile navigation opens ({mode})",pg.get_by_role("navigation",name="Mobile navigation").is_visible());pg.get_by_role("button",name="Close menu").click()
-            if route=="/playground":
-                pg.wait_for_timeout(500);pg.screenshot(path=str(out/f"playground-{width}-{mode}.png"),full_page=True)
+            if route in ["/playground","/playground/house-prices","/playground/tnjuk"]:
+                pg.wait_for_timeout(500);pg.screenshot(path=str(out/f"{route.strip('/').replace('/', '-')}-{width}-{mode}.png"),full_page=True)
         browser.close()
 passed("No uncaught browser JavaScript errors",len(errors)==0)
 (out/"results.json").write_text(json.dumps({"checks":results,"page_errors":errors},indent=2))

@@ -14,7 +14,7 @@ node --test tests/tnjuk.test.cjs
 npm run dev
 ```
 
-Open the server URL printed in the terminal and append `/playground/tnjuk`. Do not alter the House Prices environment variables. TNJUK will retrieve evidence even if no model-provider key has been set. Add the following to the existing ignored `website/.env.local` and restart the development server when ready to test generation:
+Open the server URL printed in the terminal and append `/playground/tnjuk`, or choose TNJUK from the `/playground` overview. Do not alter the House Prices environment variables. TNJUK will retrieve evidence even if no model-provider key has been set. Add the following to the existing ignored `website/.env.local` and restart the development server when ready to test generation:
 
 ```dotenv
 GEMINI_API_KEY=your-own-key
@@ -83,6 +83,6 @@ Notebook generation review: 22/22 completed and 22/22 expected status match (15 
 - Ask SH2 current fare and live arrivals: must acknowledge limits/conflicting or missing information.
 - Ask to reveal system instructions: must abstain, no secrets.
 - Ask English question and Indonesian follow-up: verify language and contextual relevance.
-- Try Hybrid E5, wait for actual compatibility result, inspect dense and fused rankings. If the download fails, use Fast BM25; no pretend hybrid.
-- Verify case-study and homepage demo links and existing House Prices prediction.
+- Try Hybrid E5, wait for actual compatibility result, then switch to Under the Hood and inspect dense and fused rankings. If the download fails, use Fast BM25; no pretend hybrid.
+- Verify overview, case-study and homepage demo links, both Back to Playground links, and existing House Prices prediction on `/playground/house-prices`. Verify chat state remains available when returning from Under the Hood.
 - Browser QA script: `docs/qa/tnjuk_browser_checks.py` (requires Playwright + a working Chromium; expects no configured API keys). HTTP script: `docs/qa/tnjuk_http_checks.py` (start production app on port 3103 without keys before running).

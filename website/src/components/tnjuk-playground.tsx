@@ -56,6 +56,7 @@ function Answer({r,question}:{r:ChatResult;question:string}){
  </div>;
 }
 export function TnjukPlayground(){
+ const [tab,setTab]=useState<"demo"|"technical">("demo");
  const [active,setActive]=useState("mrt");
  const [question,setQuestion]=useState("");
  const [turns,setTurns]=useState<Turn[]>([]);
@@ -67,8 +68,9 @@ export function TnjukPlayground(){
  const [latest,setLatest]=useState<ChatResult|null>(null);
  const worker=useRef<Worker|null>(null),scroll=useRef<HTMLDivElement>(null),serial=useRef(0),controller=useRef<AbortController|null>(null);
  const locked=useRef(false);
+ const technicalTabRef=useRef<HTMLButtonElement>(null);
  useEffect(()=>{const ac=new AbortController();fetch("/api/tnjuk/chat",{signal:ac.signal,cache:"no-store"}).then(r=>r.json()).then(d=>setConfigured(Boolean(d.configured))).catch(()=>{});return()=>{ac.abort();controller.current?.abort();worker.current?.terminate();};},[]);
- useEffect(()=>{scroll.current?.scrollTo({top:scroll.current.scrollHeight,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});},[turns,busy]);
+ useEffect(()=>{scroll.current?.scrollTo({top:scroll.current.scrollHeight,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});},[turns,busy,tab]);
  function workerRequest(type:"init"|"encode",text?:string):Promise<number[]|null>{
   if(!worker.current)worker.current=new Worker("/tnjuk/encoder-worker.mjs",{type:"module"});
   const w=worker.current;const id=++serial.current;
@@ -110,6 +112,11 @@ export function TnjukPlayground(){
  }
  function selectMode(id:string){setActive(id);const m=MODES.find(x=>x.id===id);if(m)setQuestion(m.query);}
  return <div>
+  <div className="play-tabs" role="group" aria-label="Playground view">
+   <button type="button" className={tab==="demo"?"selected":""} aria-pressed={tab==="demo"} onClick={()=>setTab("demo")}>Try the assistant</button>
+   <button type="button" ref={technicalTabRef} className={tab==="technical"?"selected":""} aria-pressed={tab==="technical"} onClick={()=>setTab("technical")}>Under the Hood</button>
+  </div>
+  {tab==="demo"?<>
   <div className="tnjuk-layout">
    <aside className="tnjuk-transit-panel rounded-xl border border-border-subtle bg-bg-elevated overflow-hidden">
     <div className="px-4 pt-4 pb-1 flex items-center justify-between"><div><p className="eyebrow">Living Jakarta Transit</p><p className="text-xs text-text-muted mt-1">Explore five public transport modes</p></div><Compass className="text-accent-gold" size={22}/></div>
@@ -140,24 +147,29 @@ export function TnjukPlayground(){
     </form>
    </section>
   </div>
-  <section className="mt-10 lg:mt-14">
-   <header className="flex flex-wrap justify-between items-end gap-3 mb-5"><div><p className="eyebrow">Under the hood</p><h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight">Retrieval inspector</h2><p className="text-sm text-text-secondary mt-2">See what the model retrieved before it generated an answer.</p></div>{latest&&<span className="text-xs font-mono border border-border-subtle rounded-full px-3 py-1">{latest.mode==="hybrid"?"Hybrid E5 + BM25":"Contextual BM25"} · k=3</span>}</header>
-   <div className="rounded-lg border border-border-subtle bg-bg-elevated p-4 sm:p-5">
+  <div className="flex justify-end mt-4">
+   <button type="button" className="text-link text-sm" onClick={()=>{setTab("technical");technicalTabRef.current?.focus();}}>{latest?"View retrieval trace":"How the assistant works"} <ArrowUpRight size={15}/></button>
+  </div>
+  </>:<div className="space-y-8">
+  <section className="technical-section">
+   <header className="flex flex-wrap justify-between items-end gap-3 mb-5"><div><h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight">Retrieval inspector</h2><p className="text-sm text-text-secondary mt-2">See what the model retrieved before it generated an answer.</p></div>{latest&&<span className="text-xs font-mono border border-border-subtle rounded-full px-3 py-1">{latest.mode==="hybrid"?"Hybrid E5 + BM25":"Contextual BM25"} · k=3</span>}</header>
+   <div>
     {latest?<><div className="grid sm:grid-cols-3 gap-3"><Ranking items={latest.comparison.sparse} kind="Sparse · BM25"/><Ranking items={latest.comparison.dense} kind="Dense · E5 cosine"/><Ranking items={latest.comparison.fused} kind={latest.mode==="hybrid"?"Fusion · RRF":"Final · BM25"}/></div><p className="text-xs text-text-muted mt-3">Actual ranking for your latest question. Raw scores are method-specific, not confidence or probability.</p><div className="mt-3 flex flex-wrap gap-3 text-xs font-mono text-text-secondary"><span>Retrieval {latest.retrievalMs.toFixed(1)} ms (server ranking)</span>{latest.generationMs!==null&&<span>Successful generation {latest.generationMs} ms</span>}{latest.attempts.map((a,i)=><span key={i} className="rounded border border-border-subtle px-2 py-0.5">{a.provider}: {a.result}</span>)}</div></>:<div className="flex items-start gap-3 text-text-muted"><Database size={24} className="shrink-0 text-accent-gold"/><div><p className="font-medium text-text-primary text-sm">Ask a question to see the retrieval trace.</p><p className="text-sm mt-1">Dense, sparse and fused rankings will reflect the engine actually used. No simulated results.</p></div></div>}
    </div>
   </section>
-  <section className="mt-10 lg:mt-14">
+  <section className="technical-section">
    <header className="mb-5"><p className="eyebrow">Offline evaluation</p><h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight">Evidence over assumptions.</h2><p className="text-sm text-text-secondary mt-2">Frozen notebook benchmark, 12 answerable held-out questions on the original 81-chunk corpus, k=3.</p></header>
    <div className="grid gap-4 md:grid-cols-2">
     <div className="border border-border-subtle rounded-lg bg-bg-elevated p-5"><h3 className="font-semibold text-sm mb-4">All Evidence @3</h3>{["v1_hybrid","bm25_contextual","hybrid_e5_contextual"].map((m,i)=>{const value=metrics.test.find(x=>x.method===m)!.all_evidence;return <div key={m} className="mb-4 last:mb-0"><div className="flex justify-between text-xs gap-2"><span>{labels[m]}</span><span className="font-mono">{(value*100).toFixed(1)}%</span></div><div className="h-2.5 bg-bg-surface rounded-full mt-1.5 overflow-hidden"><div className="h-full rounded-full" style={{width:`${value*100}%`,background:["#8b9297","#b39a68","var(--accent-primary)"][i]}}/></div></div>;})}<p className="mt-4 text-[11px] text-text-muted">Hybrid recovered all evidence for 12/12 questions vs 8/12 in V1. Not an answer-accuracy score.</p></div>
     <div className="border border-border-subtle rounded-lg bg-bg-elevated p-5"><h3 className="font-semibold text-sm mb-4">Generation reliability · release corpus</h3><div className="grid grid-cols-3 gap-2"><div><p className="font-mono text-2xl tabular-nums">{metrics.generation.completed}/22</p><p className="text-xs text-text-muted">completed</p></div><div><p className="font-mono text-2xl tabular-nums">{metrics.generation.statusAgreement}/22</p><p className="text-xs text-text-muted">status match</p></div><div><p className="font-mono text-2xl tabular-nums">{metrics.generation.fallback503}</p><p className="text-xs text-text-muted">503 fallbacks</p></div></div><div className="flex mt-5 h-3 rounded-full overflow-hidden"><div className="bg-accent-gold" style={{width:`${20/22*100}%`}}/><div className="bg-accent-cta-bg" style={{width:`${2/22*100}%`}}/></div><div className="flex justify-between text-xs mt-2"><span>Gemini · 20</span><span>Groq · 2</span></div><p className="mt-4 text-[11px] text-text-muted">Manual review found remaining completeness and grounding limitations; status agreement is not factual accuracy.</p></div>
    </div>
   </section>
-  <section className="mt-10 border-t border-border-subtle pt-7">
+  <section className="technical-section">
    <div className="grid md:grid-cols-2 gap-5">
     <div><h2 className="font-display font-semibold text-lg flex items-center gap-2"><Check size={17} className="text-accent-gold-text"/> How it works</h2><ol className="space-y-2 text-sm text-text-secondary mt-3 list-decimal pl-5"><li>Contextualized 83-chunk Indonesian transport corpus.</li><li>BM25 keyword search and optional browser E5 semantic search. RRF merges top ten candidates per method into three evidence chunks.</li><li>Gemini, with Groq fallback, selects quote IDs. The server validates sources and resolves exact excerpts.</li><li>Previous user question helps resolve simple follow-ups when detected.</li></ol></div>
     <div><h2 className="font-display font-semibold text-lg flex items-center gap-2"><CircleHelp size={17} className="text-accent-gold-text"/> Scope & limitations</h2><ul className="space-y-2 text-sm text-text-secondary mt-3 list-disc pl-5"><li>Not an official transit planner; no live arrivals, exact routing or fare guarantees.</li><li>Targeted source review on 25 Dec 2026; many original facts have not been reverified.</li><li>Browser quantized E5 is a different runtime from the notebook; compatibility probe is not a held-out evaluation.</li><li>Exact quote matching does not prove semantic entailment. Free provider limits can temporarily interrupt generation.</li></ul></div>
    </div>
   </section>
+  </div>}
  </div>;
 }
