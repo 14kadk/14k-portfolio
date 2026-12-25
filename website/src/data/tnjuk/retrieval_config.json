@@ -1,0 +1,43 @@
+{
+  "schema": "tnjuk-retrieval-release-v1",
+  "primary_method": "hybrid_e5_contextual",
+  "lightweight_method": "bm25_contextual",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "embedding_revision": null,
+  "query_prefix": "query: ",
+  "passage_prefix": "passage: ",
+  "replace_newline_with_space": true,
+  "normalize_embeddings": true,
+  "dimension": 384,
+  "distance": "squared_l2",
+  "candidate_pool_per_retriever": 10,
+  "top_k": 3,
+  "rrf_c": 60,
+  "rrf_weights": [
+    0.5,
+    0.5
+  ],
+  "bm25_tokenization": "casefold then Unicode alphanumeric word tokens, exclude underscore",
+  "bm25_k1": 1.5,
+  "bm25_b": 0.75,
+  "bm25_epsilon": 0.25,
+  "corpus_sha256": "9f70f11f28b1ce9e9bddb787636493e00d7442a6af64d5f33a48397344485939",
+  "evaluation_dataset_sha256": "084d9c7d490e956a14b590f20ea41d0d3c65a750006e07790e5627f5451c2a14",
+  "n_chunks": 83,
+  "snapshot_note": "Targeted updates only. Do not present travel data as live.",
+  "generation_evaluated": false,
+  "versions": {
+    "sentence-transformers": "5.7.0",
+    "rank-bm25": "0.2.2",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "torch": "2.14.1+cpu"
+  },
+  "files_sha256": {
+    "contextual_corpus.json": "a9e271b2eb278728efdc79aceb2ebbe32f5099c9e34a9be71692c2eeb2994c3f",
+    "e5_contextual_vectors.npy": "f33c127cc04f0df622c7f01e9f7b1b703c02bae50acc22910531e4c01e92daba"
+  },
+  "frozen_benchmark_chunks": 81,
+  "source_check_date": "2026-12-25",
+  "release_corpus_sha256": "a9e271b2eb278728efdc79aceb2ebbe32f5099c9e34a9be71692c2eeb2994c3f"
+}

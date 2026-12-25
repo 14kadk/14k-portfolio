@@ -2,7 +2,7 @@
 
 Data. Intelligence. Engineering.
 
-Independent hybrid Next.js portfolio and genuine House Prices MLOps inference Playground. This version is a separate working copy of the supplied Version A; the original is not modified.
+Independent hybrid Next.js portfolio with a genuine House Prices MLOps inference Playground and TNJUK public transport RAG Playground. This version is a separate working copy of the supplied Version A; the original is not modified.
 
 ## Run locally (Windows PowerShell)
 
@@ -39,6 +39,10 @@ npm run dev -- --port 3001 --hostname 127.0.0.1
 Open http://127.0.0.1:3001. The ports 3001 and 8001 avoid the original Version A's default ports. Leave both terminals running. Stop each with Ctrl+C.
 
 Set `INFERENCE_API_URL` in `website/.env.local` if the backend port differs. For a production local test, stop the dev server, then run `npm run lint`, `npm run build`, and `npm run start -- --port 3001 --hostname 127.0.0.1`.
+
+## TNJUK V2
+
+The second interactive Playground is available at `/playground/tnjuk`. Its server-side generation runs in Next.js and uses the existing Vercel website project. See [TNJUK deployment and acceptance checks](docs/TNJUK_DEPLOYMENT.md) for keys, free-tier caveats, actual metrics and deployment steps. The existing House Prices service is unchanged.
 
 ## What is inside?
 

@@ -836,3 +836,33 @@ body {
     display: none;
   }
 }
+
+/* TNJUK: responsive transit + conversational playground */
+.tnjuk-layout { display:grid; grid-template-columns:minmax(0,.84fr) minmax(0,1.4fr); gap:18px; align-items:start; }
+.tnjuk-chat {display:flex;flex-direction:column; min-height:650px;}
+.tnjuk-chat-scroll { min-height:430px; height:430px; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; }
+.tnjuk-scene { height:clamp(190px,23vw,290px);position:relative; overflow:hidden; background:radial-gradient(ellipse at 48% 58%,rgba(179,154,104,.19),transparent 74%); }
+.tnjuk-scene canvas {display:block;width:100%;height:100%;}
+.tnjuk-scene-fallback {background:linear-gradient(160deg,transparent,#18181855),url('/projects/covers/tnjuk.webp') center/cover;display:none;align-items:flex-end;padding:12px;}
+.tnjuk-scene-fallback span {background:var(--bg-elevated);padding:4px 8px;border-radius:4px;font-size:11px;}
+.tnjuk-mode { display:flex;align-items:center;gap:5px;padding:6px 8px;border-radius:4px;font-size:11px;font-weight:600;color:var(--text-secondary); }
+.tnjuk-mode-active { color:var(--text-primary);background:var(--bg-elevated);box-shadow:0 1px 3px #0001; }
+.tnjuk-mode:disabled {opacity:.55;}
+.tnjuk-suggestion {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid var(--border-subtle);border-radius:6px;color:var(--text-secondary);transition:background .18s,border-color .18s;}
+.tnjuk-suggestion:hover {background:var(--bg-surface);border-color:var(--accent-gold);}
+.tnjuk-user-bubble {max-width:85%;overflow-wrap:anywhere;border-radius:12px 12px 2px 12px;background:var(--accent-cta-bg);color:var(--accent-cta-fg);padding:10px 14px;font-size:13px;}
+.tnjuk-response {border:1px solid var(--border-subtle);border-radius:2px 12px 12px 12px;padding:12px;background:var(--bg-elevated);overflow-wrap:anywhere;}
+@media (max-width:800px) {
+ .tnjuk-layout {display:flex;flex-direction:column;}
+ .tnjuk-chat {order:-1;width:100%;min-height:0;}
+ .tnjuk-transit-panel {width:100%;}
+ .tnjuk-chat-scroll {height:390px;min-height:390px;}
+ .tnjuk-scene {height:240px;}
+}
+@media (max-width:420px) {
+ .tnjuk-chat-scroll {height:360px;min-height:360px;}
+ .tnjuk-mode {padding:5px 6px;font-size:10px;}
+ .tnjuk-scene {height:215px;}
+}
+
+.tnjuk-scene [data-webgl-failed="true"] + .tnjuk-scene-fallback { display: flex; }

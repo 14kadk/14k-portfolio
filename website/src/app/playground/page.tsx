@@ -7,7 +7,7 @@ import { PROJECTS } from "@/data/projects";
 export const metadata: Metadata = {
   title: "Interactive Playground",
   description:
-    "Explore actual HousePricePredictor v3 predictions and the engineering behind its model.",
+    "Explore trained ML predictions and a knowledge-grounded public transportation assistant.",
 };
 export default function PlaygroundPage() {
   return (
@@ -25,6 +25,10 @@ export default function PlaygroundPage() {
           House Prices MLOps case study <ArrowUpRight size={16} />
         </Link>
       </header>
+      <div className="grid gap-3 sm:grid-cols-2 mb-8">
+        <div className="rounded-lg border border-accent-gold bg-bg-elevated p-4"><p className="text-xs text-accent-gold-text font-medium">You are exploring</p><p className="font-display font-semibold mt-1">House Prices MLOps</p><p className="text-xs text-text-muted mt-1">Estimate a property with a trained regression pipeline.</p></div>
+        <Link href="/playground/tnjuk" className="rounded-lg border border-border-subtle bg-bg-elevated p-4 hover:border-accent-gold transition"><p className="text-xs text-accent-gold-text font-medium">Generative AI</p><p className="font-display font-semibold mt-1 flex items-center justify-between">TNJUK Transit Assistant <ArrowUpRight size={17}/></p><p className="text-xs text-text-muted mt-1">Ask a question and inspect the evidence.</p></Link>
+      </div>
       <HousePriceLab />
       <section className="mt-16 border-t border-border-subtle pt-10">
         <h2 className="font-display font-semibold text-2xl">
