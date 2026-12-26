@@ -7,21 +7,21 @@ import {
   FileText,
 } from "lucide-react";
 import { EditorialPortrait } from "@/components/editorial-portrait";
-import { SignatureAnimation } from "@/components/signature-animation";
-import { ProjectCard } from "@/components/project-card";
+import { ReplaySignature } from "@/components/signature-animation";
+import { ProjectsExplorer } from "@/components/projects-explorer";
 import { GitHubIcon, LinkedInIcon } from "@/components/social-icons";
 import { PROFILE, TIMELINE, EXPERTISE_GROUPS } from "@/data/profile";
-import { PROJECTS } from "@/data/projects";
+
 
 export default function Home() {
   return (
     <>
-      <section className="site-container hero">
+      <section id="home" className="site-container hero">
         <div className="hero-copy">
           <p className="eyebrow">
             <span className="gold-rule" /> {PROFILE.tagline}
           </p>
-          <h1>
+          <h1 id="home-heading" tabIndex={-1}>
             Akbar Dwi
             <br />
             Kurniawan<span className="text-accent-primary">.</span>
@@ -58,7 +58,7 @@ export default function Home() {
               <Mail size={16} /> Email
             </a>
           </div>
-          <SignatureAnimation />
+          <ReplaySignature />
         </div>
         <div className="hero-portrait">
           <EditorialPortrait />
@@ -111,24 +111,7 @@ export default function Home() {
       </section>
       <section id="projects" className="section-wrap">
         <div className="site-container">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">Selected work</p>
-              <h2 className="section-title">From ideas to systems.</h2>
-            </div>
-            <Link href="/projects" className="text-link">
-              All projects <ArrowRight size={16} />
-            </Link>
-          </div>
-          <div className="grid gap-6 md:grid-cols-2">
-            {PROJECTS.map((project) => (
-              <ProjectCard
-                key={project.slug}
-                project={project}
-                featuredLayout={project.featured}
-              />
-            ))}
-          </div>
+          <ProjectsExplorer />
         </div>
       </section>
       <section id="expertise" className="section-wrap">
@@ -156,7 +139,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="section-wrap playground-callout">
+      <section id="playground" className="section-wrap playground-callout">
         <div className="site-container editorial-grid items-center">
           <div>
             <p className="eyebrow">Interactive Playground</p>
@@ -164,7 +147,7 @@ export default function Home() {
           </div>
           <div>
             <p className="text-text-secondary leading-relaxed mb-5">
-              Explore a trained regression model or ask a knowledge-grounded AI assistant about Jakarta public transportation. Inspect the engineering and evaluation behind each response.
+              What happens when data, intelligence, and engineering come together? Step inside, experiment with live applications, and discover how ideas become meaningful solutions. Experience intelligent systems firsthand and explore the engineering behind them.
             </p>
             <Link href="/playground" className="primary-button">
               Explore the Playground <ArrowUpRight size={17} />

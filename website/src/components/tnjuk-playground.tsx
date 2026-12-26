@@ -6,6 +6,9 @@ import metrics from "@/data/tnjuk/metrics.json";
 import { MODES, TransitScene } from "./tnjuk-transit-scene";
 
 type Turn={question:string;response?:ChatResult;error?:string;modeNote?:string};
+// Browser-memory only: conversation text is not written to persistent storage.
+type Visit = {tab:"demo"|"technical";active:string;question:string;turns:Turn[];latest:ChatResult|null};
+let visit: Visit | null = null;
 const EXAMPLES=[
  "Jika ingin berpindah dari KRL ke MRT, di mana contoh titik integrasi di Jakarta?",
  "Bagaimana cara membayar tiket TransJakarta?",
@@ -56,19 +59,23 @@ function Answer({r,question}:{r:ChatResult;question:string}){
  </div>;
 }
 export function TnjukPlayground(){
- const [tab,setTab]=useState<"demo"|"technical">("demo");
- const [active,setActive]=useState("mrt");
- const [question,setQuestion]=useState("");
- const [turns,setTurns]=useState<Turn[]>([]);
+ const [tab,setTab]=useState<"demo"|"technical">(()=>visit?.tab ?? "demo");
+ const [active,setActive]=useState(()=>visit?.active ?? "mrt");
+ const [question,setQuestion]=useState(()=>visit?.question ?? "");
+ const [turns,setTurns]=useState<Turn[]>(()=>visit?.turns ?? []);
  const [busy,setBusy]=useState(false);
  const [mode,setMode]=useState<Mode>("bm25");
  const [encoderState,setEncoderState]=useState<"idle"|"loading"|"ready"|"failed">("idle");
  const [progress,setProgress]=useState("");
  const [configured,setConfigured]=useState<boolean|null>(null);
- const [latest,setLatest]=useState<ChatResult|null>(null);
+ const [latest,setLatest]=useState<ChatResult|null>(()=>visit?.latest ?? null);
  const worker=useRef<Worker|null>(null),scroll=useRef<HTMLDivElement>(null),serial=useRef(0),controller=useRef<AbortController|null>(null);
  const locked=useRef(false);
  const technicalTabRef=useRef<HTMLButtonElement>(null);
+ useEffect(()=>{
+  // An unfinished API request is canceled on route exit, so don't restore a spinner.
+  visit={tab,active,question,turns:turns.filter(t=>t.response||t.error),latest};
+ },[tab,active,question,turns,latest]);
  useEffect(()=>{const ac=new AbortController();fetch("/api/tnjuk/chat",{signal:ac.signal,cache:"no-store"}).then(r=>r.json()).then(d=>setConfigured(Boolean(d.configured))).catch(()=>{});return()=>{ac.abort();controller.current?.abort();worker.current?.terminate();};},[]);
  useEffect(()=>{scroll.current?.scrollTo({top:scroll.current.scrollHeight,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});},[turns,busy,tab]);
  function workerRequest(type:"init"|"encode",text?:string):Promise<number[]|null>{
@@ -91,6 +98,7 @@ export function TnjukPlayground(){
  async function send(value:string){
   const q=value.trim();if(!q||q.length>500||locked.current)return;
   locked.current=true;setBusy(true);setQuestion("");
+  const ac=new AbortController();controller.current=ac;
   const isFollowup=/^(kalau|lalu|terus|dan|bagaimana dengan|how about|what about|then|and)\b/i.test(q);
   const previous=isFollowup?([...turns].reverse().find(t=>t.response&&t.response.status==="answer")?.question??null):null;
   const index=turns.length;setTurns(t=>[...t,{question:q}]);
@@ -99,7 +107,7 @@ export function TnjukPlayground(){
    try{vector=await workerRequest("encode",previous?previous+" "+q:q);}
    catch{modeNote="Hybrid encoder unavailable; BM25 used instead.";setMode("bm25");setEncoderState("failed");worker.current?.terminate();worker.current=null;}
   }
-  const ac=new AbortController();controller.current=ac;
+  if(ac.signal.aborted)return;
   try{
    const response=await fetch("/api/tnjuk/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:q,previousQuestion:previous,vector}),signal:ac.signal});
    const data=await response.json();

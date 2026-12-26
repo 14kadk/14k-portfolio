@@ -6,7 +6,6 @@ import { AnimatePresence, motion } from "motion/react";
 
 type Stage = "name" | "highlight" | "numeric" | "monogram" | "rotate" | "final";
 
-const SESSION_KEY = "14k-intro-v3";
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const NAME_PARTS = [
@@ -24,9 +23,13 @@ const LOGO_PATHS = [
   { d: "M 46.3 50 L 94.5 94.5", start: 0, delay: 0.18 },
 ];
 
-export function SignatureAnimation() {
-  const [stage, setStage] = useState<Stage | null>(null);
-  const [sequence, setSequence] = useState(0);
+/** Rendered inside the shared entrance surface; the original mark motion is preserved. */
+export function SignatureAnimation({ onComplete, onHandoff }: {
+  onComplete: () => void;
+  onHandoff?: (rect: DOMRect) => void;
+}) {
+  const mark = useRef<SVGSVGElement>(null);
+  const [stage, setStage] = useState<Stage | null>("name");
   const timers = useRef<number[]>([]);
 
   const clearTimers = useCallback(() => {
@@ -39,13 +42,7 @@ export function SignatureAnimation() {
     setStage(null);
   }, [clearTimers]);
 
-  const play = useCallback(() => {
-    clearTimers();
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    setSequence((value) => value + 1);
-    setStage("name");
-
+  useEffect(() => {
     const schedule: Array<[number, Stage]> = [
       [700, "highlight"],
       [1380, "numeric"],
@@ -57,34 +54,23 @@ export function SignatureAnimation() {
     timers.current = schedule.map(([delay, nextStage]) =>
       window.setTimeout(() => setStage(nextStage), delay),
     );
-    timers.current.push(window.setTimeout(finish, 4250));
-
-    try {
-      sessionStorage.setItem(SESSION_KEY, "1");
-    } catch {
-      // Storage may be unavailable in restricted browsing contexts.
-    }
-  }, [clearTimers, finish]);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      try {
-        if (sessionStorage.getItem(SESSION_KEY)) return;
-      } catch {
-        // Still allow the animation when storage is disabled.
-      }
-      if (!window.location.hash) play();
-    }, 0);
-    return () => {
-      window.clearTimeout(timer);
-      clearTimers();
-    };
-  }, [play, clearTimers]);
+    timers.current.push(window.setTimeout(() => {
+      // The final mark is fully drawn, rotated and recolored before the handoff.
+      if (onHandoff && mark.current) {
+        clearTimers();
+        onHandoff(mark.current.getBoundingClientRect());
+      } else finish();
+    }, 4420));
+    return clearTimers;
+  }, [finish, clearTimers, onHandoff]);
 
   useEffect(() => {
     if (!stage) return;
     const handleKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") finish();
+      if (event.key === "Escape") {
+        event.preventDefault();
+        finish();
+      }
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
@@ -96,26 +82,15 @@ export function SignatureAnimation() {
   const isRotated = stage === "rotate" || stage === "final";
 
   return (
-    <>
-      <button
-        onClick={play}
-        className="replay-button text-text-muted hover:text-accent-primary"
-        type="button"
-      >
-        <RotateCcw size={14} /> Replay signature
-      </button>
-
-      <AnimatePresence>
+    <AnimatePresence onExitComplete={onComplete}>
         {stage && (
           <motion.div
-            key={sequence}
+            key="signature"
             className="brand-intro"
-            role="dialog"
-            aria-label="14K brand signature"
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.32, ease: EASE }}
+            exit={{ opacity: 0, scale: 1.015 }}
+            transition={{ duration: 0.75, ease: EASE }}
           >
             <div className="signature-center" aria-hidden="true">
               <AnimatePresence mode="sync">
@@ -173,6 +148,7 @@ export function SignatureAnimation() {
                 ) : (
                   <motion.svg
                     key="mark"
+                    ref={mark}
                     className="signature-mark"
                     viewBox="0 0 100 100"
                     fill="none"
@@ -215,12 +191,24 @@ export function SignatureAnimation() {
                 )}
               </AnimatePresence>
             </div>
-            <button className="intro-skip" type="button" onClick={finish}>
+            <button autoFocus className="intro-skip" type="button" onClick={finish}>
               Skip
             </button>
           </motion.div>
         )}
-      </AnimatePresence>
-    </>
+    </AnimatePresence>
+  );
+}
+
+/** Replay does not gate navigation after the first visit. */
+export function ReplaySignature() {
+  return (
+    <button
+      onClick={() => window.dispatchEvent(new Event("14k-replay-signature"))}
+      className="replay-button text-text-muted hover:text-accent-primary"
+      type="button"
+    >
+      <RotateCcw size={14} /> Replay signature
+    </button>
   );
 }

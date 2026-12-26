@@ -1,3 +1,4 @@
+import { ProjectScene } from "@/components/project-scene";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -108,6 +109,10 @@ export default async function ProjectDetailPage({
           )}
         </div>
       </header>
+
+      <div className="detail-scene mt-8 relative overflow-hidden rounded-lg border border-border-subtle">
+        <ProjectScene slug={project.slug} />
+      </div>
 
       {/* Metrics grid */}
       <section aria-labelledby="metrics-heading" className="py-10 border-b border-border-subtle">
