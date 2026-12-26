@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
@@ -33,6 +33,9 @@ type Prediction = {
   model_version: number;
 };
 type Health = "checking" | "ready" | "offline";
+const HOUSE_SESSION = "14k-house-playground-v1";
+type SavedHouse = { tab: "demo" | "technical"; preset: string; features: HouseFeatures; result: Prediction | null };
+
 const n = (value: HouseFeatures[string]) => Number(value ?? 0);
 const price = (amount: number) =>
   new Intl.NumberFormat("en-US", {
@@ -243,6 +246,27 @@ export function HousePriceLab() {
   const [result, setResult] = useState<Prediction | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const restored = useRef(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(HOUSE_SESSION) || "null") as SavedHouse | null;
+        if (saved && HOUSE_PRESETS.some(p => p.id === saved.preset) && saved.features && typeof saved.features === "object") {
+          setPreset(saved.preset);
+          setFeatures({ ...HOUSE_PRESETS[0].features, ...saved.features });
+          setTab(saved.tab === "technical" ? "technical" : "demo");
+          if (saved.result && Number.isFinite(saved.result.predicted_sale_price) && saved.result.currency === "USD") setResult(saved.result);
+        }
+      } catch { /* session storage unavailable */ }
+      restored.current = true;
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
+  useEffect(() => {
+    if (!restored.current) return;
+    try { sessionStorage.setItem(HOUSE_SESSION, JSON.stringify({ tab, preset, features, result })); } catch { /* session storage unavailable */ }
+  }, [tab, preset, features, result]);
+
   async function checkHealth() {
     setHealth("checking");
     try {

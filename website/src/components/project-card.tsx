@@ -1,40 +1,34 @@
-import Image from "next/image";
+"use client";
+
+import { ProjectScene } from "./project-scene";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import type { ProjectEntry } from "@/data/projects";
-import { PROJECT_COVERS } from "@/data/project-covers";
+
 
 export function ProjectCard({
   project,
   featuredLayout = false,
+  duplicate = false,
 }: {
   project: ProjectEntry;
   featuredLayout?: boolean;
+  duplicate?: boolean;
 }) {
-  const cover = PROJECT_COVERS[project.slug];
-  const imagePath = cover?.src ?? project.visuals[0]?.path;
   return (
     <article
       className={`work-card group ${featuredLayout ? "work-featured" : ""}`}
+      aria-hidden={duplicate || undefined}
+      onMouseDown={event => { if (duplicate) event.preventDefault(); }}
     >
       <Link
         href={`/projects/${project.slug}`}
         className="work-image"
         aria-label={`Read ${project.title}`}
+        tabIndex={duplicate ? -1 : undefined}
+        prefetch={duplicate ? false : undefined}
       >
-        {imagePath && (
-          <Image
-            src={imagePath}
-            alt={cover?.alt ?? `${project.shortTitle} — project documentation`}
-            fill
-            sizes={
-              featuredLayout
-                ? "(max-width: 768px) 100vw, 56vw"
-                : "(max-width: 768px) 100vw, 50vw"
-            }
-            className={`transition-transform duration-500 group-hover:scale-[1.025] ${cover ? "object-cover" : "object-contain p-4 sm:p-6"}`}
-          />
-        )}
+        <ProjectScene slug={project.slug} />
       </Link>
       <div className="work-content">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-text-muted">
@@ -47,6 +41,8 @@ export function ProjectCard({
           <Link
             href={`/projects/${project.slug}`}
             className="hover:text-accent-primary"
+            tabIndex={duplicate ? -1 : undefined}
+            prefetch={duplicate ? false : undefined}
           >
             {project.title}
           </Link>
@@ -69,12 +65,14 @@ export function ProjectCard({
           ))}
         </div>
         <div className="flex flex-wrap gap-x-5 gap-y-3 items-center">
-          <Link href={`/projects/${project.slug}`} className="text-link">
+          <Link href={`/projects/${project.slug}`} className="text-link" tabIndex={duplicate ? -1 : undefined} prefetch={duplicate ? false : undefined}>
             Case study <ArrowUpRight size={15} />
           </Link>
           {project.demoStatus === "interactive-ready" && project.demoPath ? (
             <Link
               href={project.demoPath}
+              tabIndex={duplicate ? -1 : undefined}
+              prefetch={duplicate ? false : undefined}
               className="text-link text-accent-primary"
             >
               Try the demo <ArrowRight size={15} />

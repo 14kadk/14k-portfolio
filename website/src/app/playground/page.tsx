@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ProjectScene } from "@/components/project-scene";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
-import { PROJECT_COVERS } from "@/data/project-covers";
+
 
 export const metadata: Metadata = {
   title: "Interactive Playground",
@@ -24,9 +24,7 @@ export default function PlaygroundPage() {
           Intelligence in action<span className="text-accent-primary">.</span>
         </h1>
         <p className="mt-5 text-base sm:text-lg leading-relaxed text-text-secondary">
-          Explore interactive applications built from real machine learning
-          models and AI systems. Experiment with inputs, observe their behavior,
-          and discover the engineering behind them.
+          What happens when data, intelligence, and engineering come together? Step inside, experiment with live applications, and discover how ideas become meaningful solutions. Experience intelligent systems firsthand and explore the engineering behind them.
         </p>
       </header>
 
@@ -47,22 +45,12 @@ export default function PlaygroundPage() {
 
         <div className="grid gap-6 md:grid-cols-2">
           {demos.map((project) => {
-            const cover = PROJECT_COVERS[project.slug];
-            const imagePath = cover?.src ?? project.visuals[0]?.path;
             const title = project.demoTitle ?? project.shortTitle;
             const path = project.demoPath!;
             return (
               <article key={project.slug} className="work-card playground-demo-card group">
                 <Link href={path} className="work-image" aria-label={`Explore ${title}`}>
-                  {imagePath && (
-                    <Image
-                      src={imagePath}
-                      alt={cover?.alt ?? `${title} — project documentation`}
-                      fill
-                      sizes="(max-width: 767px) 100vw, 50vw"
-                      className={`transition-transform duration-500 group-hover:scale-[1.025] ${cover ? "object-cover" : "object-contain p-4 sm:p-6"}`}
-                    />
-                  )}
+                  <ProjectScene slug={project.slug} />
                 </Link>
                 <div className="work-content">
                   <div className="flex items-center gap-2 text-xs font-medium text-text-secondary">
